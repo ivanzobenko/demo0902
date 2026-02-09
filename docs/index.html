@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Очаровательные таксы 🐕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        section {
+            padding: 50px 40px;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            color: #e67e22;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #e67e22;
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .dog-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .dog-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dog-caption {
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        tr:hover {
+            background: #e8f4fd;
+        }
+
+        .facts-list {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            font-size: 1.1em;
+        }
+
+        .facts-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .facts-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+        }
+
+        .facts-list li:last-child {
+            border-bottom: none;
+        }
+
+        .facts-list li::before {
+            content: '✓';
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.3em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .info-item:hover {
+            transform: scale(1.05);
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #e67e22;
+        }
+
+        .info-item span {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 50px 0;
+            text-align: center;
+            font-size: 1.5em;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote::before, .quote::after {
+            content: '"';
+            font-size: 4em;
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .quote::before {
+            top: -20px;
+            left: 20px;
+        }
+
+        .quote::after {
+            bottom: -40px;
+            right: 20px;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 1.2em;
+        }
+
+        .rating {
+            font-size: 2.5em;
+            color: #f39c12;
+            text-align: center;
+            margin: 40px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+            }
+
+            section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐾 Очаровательные таксы 🐾</h1>
+            <p class="subtitle">Наши маленькие друзья с большим характером</p>
+        </header>
+
+        <section>
+            <h2>🌟 О таксах</h2>
+            <p>Такса — это уникальная порода собак с удлиненным телом и короткими лапками. Этих замечательных питомцев любят за их преданность, ум и веселый характер!</p>
+            <p>Несмотря на свой компактный размер, таксы обладают сильным характером и охотничьими инстинктами. Они были выведены в Германии для охоты на барсуков, и их название буквально означает «барсучья собака».</p>
+        </section>
+
+        <section style="background: #f8f9fa;">
+            <h2>📸 Галерея такс</h2>
+            <div class="gallery">
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&h=400&fit=crop" alt="Гладкошерстная такса" class="dog-image">
+                    <div class="dog-caption">Элегантная гладкошерстная такса с блестящей шерстью</div>
+                </div>
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=500&h=400&fit=crop" alt="Длинношерстная такса" class="dog-image">
+                    <div class="dog-caption">Пушистая красавица с длинной шелковистой шерстью</div>
+                </div>
+                <div class="dog-card">
+                    <img src="https://images.unsplash.com/photo-1615789591457-74a63395c990?w=500&h=400&fit=crop" alt="Жесткошерстная такса" class="dog-image">
+                    <div class="dog-caption">Брутальный характер с проволочной шерстью</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🎨 Цветовые вариации</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Тип шерсти</th>
+                        <th>Цвет</th>
+                        <th>Характеристика</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>🟤 Гладкошерстная</td>
+                        <td>Красный</td>
+                        <td>Классический и самый популярный</td>
+                    </tr>
+                    <tr>
+                        <td>⚫ Гладкошерстная</td>
+                        <td>Черный с подпалинами</td>
+                        <td>Элегантный и контрастный</td>
+                    </tr>
+                    <tr>
+                        <td>🐾 Длинношерстная</td>
+                        <td>Кремовый</td>
+                        <td>Нежный и пушистый</td>
+                    </tr>
+                    <tr>
+                        <td>🎭 Жесткошерстная</td>
+                        <td>Пшеничный</td>
+                        <td>Редкий и экзотический</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section style="background: #e8f4fd;">
+            <h2>💡 Интересные факты</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>35-40 см</strong>
+                    <span>Длина тела</span>
+                </div>
+                <div class="info-item">
+                    <strong>20-27 см</strong>
+                    <span>Рост в холке</span>
+                </div>
+                <div class="info-item">
+                    <strong>4-11 кг</strong>
+                    <span>Вес</span>
+                </div>
+                <div class="info-item">
+                    <strong>🧠</strong>
+                    <span>Очень умные</span>
+                </div>
+            </div>
+            <div class="facts-list">
+                <ul>
+                    <li>Несмотря на короткие лапки, очень подвижные и активные</li>
+                    <li>Изначально выведены для охоты на барсуков в норах</li>
+                    <li>Могут быть упрямыми, но отлично поддаются дрессировке</li>
+                    <li>Отлично подходят для жизни в квартире</li>
+                    <li>Живут в среднем 12-16 лет при правильном уходе</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>🏆 Почему таксы лучшие?</h2>
+            <div class="facts-list">
+                <ul>
+                    <li>Преданные и любящие</li>
+                    <li>Умные и обучаемые</li>
+                    <li>Веселые и игривые</li>
+                    <li>Отлично подходят для квартиры</li>
+                    <li>Королевская осанка несмотря на размер</li>
+                </ul>
+            </div>
+        </section>
+
+        <section style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+            <h2>📍 Где найти таксу?</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto;">
+                Если вы хотите завести таксу, обратитесь в проверенные места:
+            </p>
+            <div class="info-grid" style="margin-top: 40px;">
+                <div class="info-item" style="background: white;">
+                    <strong>✅</strong>
+                    <span>Питомники с хорошей репутацией</span>
+                </div>
+                <div class="info-item" style="background: white;">
+                    <strong>🏆</strong>
+                    <span>Клубы любителей породы</span>
+                </div>
+                <div class="info-item" style="background: white;">
+                    <strong>🏠</strong>
+                    <span>Приюты для животных</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="quote">
+            Такса — это не просто собака, это целая личность в компактном формате!
+        </div>
+
+        <div class="rating">
+            ⭐⭐⭐⭐⭐
+        </div>
+
+        <div class="footer">
+            <p>Лучшая порода для тех, кто ценит характер и индивидуальность! 🐕</p>
+        </div>
+    </div>
+</body>
+</html>
